@@ -16,7 +16,7 @@ Nothing in the LegacyApp code: no list of forbidden functions, validation or pat
 
 from __future__ import annotations
 
-PUBLISHED_BY = "dev9"  # the tech lead, 2026-10-24
+PUBLISHED_BY = "dev9"  # catalog admin, 2026-10-24
 MOTIVO = (
     "E5: lista itens_proibidos completa (lista-base do Anexo A + convenção do sistema, com origem), "
     "padrões das construções sintáticas e um exemplo errado por item"
