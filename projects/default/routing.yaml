@@ -1,0 +1,4 @@
+# Deterministic specialist routing for the "default" project. Matched as case-insensitive
+# substrings against each specialist's trigger_keywords/trigger_demand_types (see the
+# specialist's own frontmatter under specialists/*.md) — this file only holds the fallback.
+fallback_specialist_key: software-engineer

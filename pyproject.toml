@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psycortex"
+version = "0.1.0"
+description = "PsyCortex — Cognitive Engineering Platform for Software Engineering. Orchestrates specialized AI agents across the software development lifecycle: intake, specialist execution, technical committee consolidation, documentation generation, knowledge registration, and continuous learning."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.6",
+  "pydantic-settings>=2.4",
+  "sqlalchemy>=2.0",
+  "alembic>=1.13",
+  # Only DATABASE_URL=mssql+pyodbc://... uses this — requires the "ODBC Driver 17/18 for SQL
+  # Server" system driver installed separately (not a Python package). SQLite (the default) and
+  # tests/conftest.py's isolated test DB never import this.
+  "pyodbc>=5.0",
+  # <1.0 pinned 2026-08-23: anthropic 1.0.0 changed AsyncMessages.create()'s signature (no longer
+  # accepts `temperature` directly) — graphiti-core==0.29.3 (latest on PyPI as of this pin) still
+  # calls it the old way, so >=1.0 breaks every graphiti_core.llm_client.anthropic_client call.
+  # psycortex's own AnthropicProvider (infrastructure/llm/anthropic_provider.py) never passes
+  # `temperature`, so this ceiling doesn't constrain it — revisit once graphiti-core ships a
+  # release compatible with anthropic>=1.0.
+  "anthropic>=0.49,<1.0",  # graphiti-core[anthropic]'s own floor
+  "openai>=1.50",  # infrastructure/llm/openai_provider.py's own direct use (Módulo 12)
+  "jinja2>=3.1",
+  "python-multipart>=0.0.9",
+  "PyYAML>=6.0",
+  "python-frontmatter>=1.1",
+  "markdown-it-py>=3.0",
+  "mdit-py-plugins>=0.4",
+  "linkify-it-py>=2.0",
+  "Pygments>=2.17",
+  "httpx>=0.27",
+  "graphiti-core[anthropic,openai]>=0.11",
+]
+
+[project.scripts]
+# PLANO-DIFSEC operational commands (baseline, golden set) — psycortex/interface/cli.py.
+difsec = "psycortex.interface.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.24",
+]
+
+[tool.setuptools.packages.find]
+include = ["psycortex*", "docgen*"]

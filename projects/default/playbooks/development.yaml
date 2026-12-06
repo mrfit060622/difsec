@@ -1,0 +1,17 @@
+id: development
+name: Development
+when_to_use: A new feature, bugfix, or code change needs to be implemented.
+owning_specialists: ["software-engineer"]
+steps:
+  - Fully understand the problem before opening any file or writing any code.
+  - Check for existing code, patterns, or components that already solve this or something similar.
+  - Apply the project's own conventions (data access, naming, error handling) rather than
+    introducing a new convention.
+  - Implement the smallest change that fully resolves the demand.
+  - Self-validate: does the change compile/run, and does the diff match exactly what was asked?
+  - State explicitly which files were touched and why each one was necessary.
+skills: ["development/smallest-diff", "development/choose-data-access", "quality/identify-edge-case"]
+common_mistakes:
+  - Rewriting a working module instead of making the smallest change that solves the problem.
+  - Introducing a new abstraction or dependency without a concrete, current requirement for it.
+  - Touching unrelated files or reformatting code that wasn't part of the requested change.

@@ -1,0 +1,84 @@
+---
+titulo: "Parecer do Comitê: {{ demand.title }}"
+tipo: committee_opinion
+autor: DifSec
+versao: "1.0"
+---
+
+# Parecer do Comitê: {{ demand.title }}
+
+**Demanda:** {{ demand.description }}
+**Rodada:** {{ decision.round_number }}
+**Tipo(s) de mudança:** {{ decision.change_types | join(", ") }}
+**Veredito consolidado:** {{ decision.consolidated_verdict }}
+
+## Resumo Executivo
+
+{{ decision.summary }}
+
+## Pareceres Individuais
+
+{% for verdict in decision.individual_verdicts %}
+### {{ verdict.specialist_key }} ({{ verdict.status }})
+
+- **Achados:** {{ verdict.findings }}
+- **Riscos:** {{ verdict.risks or "Nenhum identificado." }}
+- **Recomendações:** {{ verdict.recommendations or "Nenhuma." }}
+- **Justificativa:** {{ verdict.justification }}
+{% endfor %}
+
+## Itens Aprovados
+
+{% if decision.approved_items %}
+{% for item in decision.approved_items %}
+- {{ item }}
+{% endfor %}
+{% else %}
+(nenhum)
+{% endif %}
+
+## Itens Rejeitados / Pendentes
+
+{% if decision.rejected_items %}
+{% for item in decision.rejected_items %}
+- {{ item }}
+{% endfor %}
+{% else %}
+(nenhum)
+{% endif %}
+
+## Riscos
+
+{% if decision.risks %}
+{% for risk in decision.risks %}
+- {{ risk }}
+{% endfor %}
+{% else %}
+(nenhum)
+{% endif %}
+
+## Recomendações
+
+{% if decision.recommendations %}
+{% for rec in decision.recommendations %}
+- {{ rec }}
+{% endfor %}
+{% else %}
+(nenhuma)
+{% endif %}
+
+## Decisão Humana
+
+{% if decision.approved_by %}
+**Aprovado por:** {{ decision.approved_by }}{% if decision.approved_at %} em {{ decision.approved_at }}{% endif %}
+**Justificativa da aprovação:** {{ decision.approval_justification }}
+{% elif decision.rejected_by %}
+**Reprovado por:** {{ decision.rejected_by }}{% if decision.rejected_at %} em {{ decision.rejected_at }}{% endif %}
+**Justificativa da reprovação:** {{ decision.rejection_justification }}
+{% else %}
+(aguardando decisão humana)
+{% endif %}
+
+## Decisão Final
+
+**{{ decision.consolidated_verdict }}**

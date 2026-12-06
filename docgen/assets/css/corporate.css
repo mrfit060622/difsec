@@ -1,0 +1,50 @@
+:root {
+  --color-primary: #0B5FFF;
+  --color-secondary: #111827;
+  --color-text: #1F2933;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--color-text);
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  line-height: 1.55;
+}
+
+.cover {
+  text-align: center;
+  padding: 4rem 0;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 2rem;
+}
+
+.cover-logo { max-height: 64px; margin-bottom: 1rem; }
+.cover h1 { color: var(--color-secondary); }
+
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #6b7280;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.doc-toc { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem 1.5rem; margin-bottom: 2rem; }
+.doc-toc ul { list-style: none; padding-left: 0; }
+.doc-toc .toc-level-2 { padding-left: 1rem; }
+.doc-toc .toc-level-3 { padding-left: 2rem; }
+.doc-toc .toc-level-4 { padding-left: 3rem; }
+
+.doc-content pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+.doc-content code { font-family: "Cascadia Code", Consolas, monospace; }
+.doc-content table { border-collapse: collapse; width: 100%; }
+.doc-content th, .doc-content td { border: 1px solid #e5e7eb; padding: 0.4rem 0.6rem; text-align: left; }
+
+.doc-footer { margin-top: 3rem; border-top: 1px solid #e5e7eb; padding-top: 1rem; font-size: 0.8rem; color: #6b7280; }
+
+.mermaid-diagram { text-align: center; margin: 1.5rem 0; }
+.mermaid-unavailable { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 0.75rem 1rem; }

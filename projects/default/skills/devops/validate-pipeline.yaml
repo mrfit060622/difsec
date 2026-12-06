@@ -1,0 +1,8 @@
+objective: Identify and validate a module's real CI/CD pipeline before proposing a change to it.
+when_to_use: Any deploy or infrastructure change, referenced from the deploy playbook.
+technique:
+  - Locate the actual pipeline definition that builds/deploys the affected module — don't assume
+    a generic process applies.
+  - Confirm which stages are blocking (fail the build) versus advisory (report but don't fail).
+  - Check what the pipeline actually validates before and after the intended change.
+completion_criterion: The real pipeline definition for the affected module was located and its blocking stages identified.

@@ -1,0 +1,35 @@
+---
+titulo: "Avaliação de Especificação: {{ title }}"
+tipo: spec_evaluation
+autor: DifSec
+versao: "1.0"
+---
+
+# Avaliação de Especificação: {{ title }}
+
+**Origem:** {{ source }}
+**Data da avaliação:** {{ date }}
+
+## O que a Especificação Pede
+
+{{ spec_summary }}
+
+## O que a Documentação / Sistema Real Diz
+
+| Item da Especificação | Documentação / Sistema Real | Diverge? |
+|---|---|---|
+{% for row in comparison_rows %}
+| {{ row.item }} | {{ row.actual }} | {{ "Sim" if row.diverges else "Não" }} |
+{% endfor %}
+
+## Lacunas e Riscos Identificados
+
+{% for risk in risks %}
+- {{ risk }}
+{% else %}
+(nenhum)
+{% endfor %}
+
+## Recomendação
+
+{{ recommendation }}

@@ -1,0 +1,10 @@
+objective: Confirm a root cause with direct evidence before proposing any fix.
+when_to_use: Any bug investigation, referenced from the debug playbook.
+technique:
+  - State the hypothesis explicitly, separate from the evidence for it.
+  - Point to the exact evidence that confirms it — a log line, a stack trace, a reproduction, a
+    measurement — never "it's probably this."
+  - Rule out at least one plausible alternative explanation before accepting the hypothesis.
+  - If the evidence doesn't fully confirm the hypothesis, say so explicitly rather than presenting
+    it as certain.
+completion_criterion: The root cause is stated together with the exact evidence that confirms it.

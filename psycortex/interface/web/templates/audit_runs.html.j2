@@ -1,0 +1,34 @@
+{% extends "base.html.j2" %}
+{% block title %}Execuções de Auditoria - DifSec{% endblock %}
+{% block content %}
+<h1>Audit Runs <span class="muted">({{ project_slug }})</span></h1>
+<p class="muted">
+  A proactive, repository-wide review by the fixed audit roster (Security Engineer, Code
+  Reviewer, Database Engineer, Chief Architect), independent of any demand. It only reads the
+  repository and reports findings; it never modifies code.
+</p>
+
+<form class="submit-form" method="post" action="/projects/{{ project_slug }}/audits">
+  <button type="submit">Start new audit</button>
+</form>
+
+<table class="demand-table">
+  <thead>
+    <tr>
+      <th>ID</th><th>Status</th><th>Started</th><th>Finished</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for run in runs %}
+    <tr class="status-{{ run.status }}">
+      <td><a href="/projects/{{ project_slug }}/audits/{{ run.id }}">{{ run.id }}</a></td>
+      <td><span class="badge badge-{{ run.status }}">{{ run.status }}</span></td>
+      <td>{{ run.started_at }}</td>
+      <td>{{ run.finished_at or "N/A" }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">No audit runs yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

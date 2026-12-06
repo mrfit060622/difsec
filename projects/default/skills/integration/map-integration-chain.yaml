@@ -1,0 +1,8 @@
+objective: Map the full chain of an integration before touching any part of it.
+when_to_use: Any integration work, referenced from the integration playbook.
+technique:
+  - Trace origin -> service -> transport -> destination for the specific flow being changed.
+  - Identify every intermediate hop (queue, gateway, adapter) that could alter or drop the message.
+  - Confirm which hops are actually active — a downstream handler or response branch can exist in
+    code but be disabled or dead.
+completion_criterion: The full chain for the affected flow is documented end to end, including which hops are actually active.

@@ -1,0 +1,8 @@
+objective: Confirm a fix is actually validated, not merely applied.
+when_to_use: After implementing a bug fix, referenced from the debug playbook.
+technique:
+  - Reproduce the original symptom first, using the same steps that originally triggered it.
+  - Apply the fix and repeat the exact same reproduction steps.
+  - Confirm the symptom no longer occurs — a code read-through is not validation.
+  - Check whether the fix needs to be replicated in any equivalent/sibling location.
+completion_criterion: The original reproduction steps were re-run after the fix and no longer trigger the symptom.

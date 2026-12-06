@@ -1,0 +1,8 @@
+objective: Maintain the knowledge graph as cumulative, connected concepts — not a flat list.
+when_to_use: Every mentor stage run, referenced from the mentorship playbook.
+technique:
+  - Check the existing graph before adding a new node, to avoid creating a duplicate for the same concept.
+  - Connect the new topic to at least one existing node when a real relationship exists — prefer
+    a genuine dependency/causal chain over a loose grouping.
+  - Label every edge with why the connection exists, not just that it exists.
+completion_criterion: The new topic is connected to at least one existing node with a real, labeled relationship — no duplicate or isolated nodes.

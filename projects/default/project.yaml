@@ -1,0 +1,24 @@
+# Project-level settings for the "default" project.
+name: "Default Project"
+
+# Absolute local path to the repository the Context Engine (Módulo 07) scans to give specialists
+# real project context (languages, dependencies, README, recent commits) — null means specialists
+# run without repository context, same as before this module existed. Point this at your own
+# team's repository; this is intentionally unset by default so the platform ships generic.
+#
+# Real incident (2026-10-05): this file drifted out of sync with the actual configured value (set
+# via the Settings UI, not by editing this file) — repository_path was still `null` here while the
+# real DB row had `C:\GIT`. scripts/seed_project.py unconditionally overwrites repository_path/
+# github_repo from this file (infrastructure/config_loader.py:seed_project_settings) every time it
+# runs, so that drift would have silently wiped the real configuration the next time anyone ran
+# the seed script for any reason (e.g. adding a specialist). Keep this in sync with whatever
+# Settings actually has — never leave it stale.
+repository_path: null
+github_repo: null
+
+# Modo Mentor: after every demand this project completes, shows a post-delivery explanation +
+# comprehension quiz built from the real Committee decision. Off by default — turn on for one
+# test project first (rollout faseado), then re-run scripts/seed_project.py <slug>. A wrong
+# answer never blocks or reopens the demand; it only flags a "needs observation" marker visible
+# at /projects/<slug>/mentor-reviews.
+mentor_review_mode_enabled: true

@@ -1,0 +1,43 @@
+{% extends "base.html.j2" %}
+{% block title %}Trilha de Decisões - DifSec{% endblock %}
+{% block content %}
+<h1>Decision Trail <span class="muted">({{ project_slug }})</span></h1>
+<p class="muted">
+  Every specialist and Technical Committee decision recorded for this project, in plain
+  language: no prompts, no raw model output. Confidence and playbook version are shown only
+  when the specialist actually reported them; a blank means "not recorded", never "zero".
+</p>
+
+<form class="submit-form" method="get">
+  <input type="text" name="q" placeholder="Search decisions..." value="{{ q }}">
+  <input type="text" name="role" placeholder="Filter by role (e.g. Security Engineer)" value="{{ role }}">
+  <button type="submit">Filter</button>
+  <a href="/projects/{{ project_slug }}/decisions">Clear</a>
+</form>
+
+<table class="demand-table">
+  <thead>
+    <tr>
+      <th>Decided</th><th>Demand</th><th>Role</th><th>Type</th><th>Summary</th><th>Outcome</th><th>Confidence</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for record in records %}
+    <tr>
+      <td>{{ record.decided_at }}</td>
+      <td>{{ record.demand_title }}</td>
+      <td>{{ record.specialist_role }}</td>
+      <td>{{ record.decision_type.replace("_", " ") }}</td>
+      <td>{{ record.summary }}</td>
+      <td>{{ record.outcome or "N/A" }}</td>
+      <td>
+        {% if record.confidence is not none %}{{ "%.0f"|format(record.confidence * 100) }}%
+        {% else %}<span class="muted">not reported</span>{% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="muted">No decisions recorded yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

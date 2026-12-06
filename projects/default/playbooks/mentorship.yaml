@@ -1,0 +1,19 @@
+id: mentorship
+name: Mentorship
+when_to_use: Every completed demand, automatically, with or without a code change — never optional.
+owning_specialists: ["technical-mentor"]
+steps:
+  - Gather the full delivery context (specialist analyses, committee decision, outcome).
+  - Consult the project's existing learning history and knowledge graph before choosing a topic,
+    to avoid repeating a theme at the same depth.
+  - Choose exactly one topic, by priority order (critical concept, misunderstood concept,
+    recurring theme, architecturally strategic, modern trend, future-capability-building) —
+    never by novelty.
+  - Produce a single ~30-minute study connected to at least one existing node in the knowledge
+    graph, when the relationship is real.
+  - Never block the demand's completion — this stage runs after the delivery is already done.
+skills: ["mentorship/consult-learning-history", "mentorship/update-knowledge-graph"]
+common_mistakes:
+  - Choosing a topic for novelty instead of by the fixed priority order.
+  - Repeating a theme at the same depth it was already covered.
+  - Blocking or delaying demand completion on the mentor stage.

@@ -1,0 +1,54 @@
+{% extends "base.html.j2" %}
+{% block title %}Execução de Auditoria #{{ run.id }} - DifSec{% endblock %}
+{% block content %}
+<h1>Audit Run #{{ run.id }} <span class="muted">({{ project_slug }})</span></h1>
+<p><a href="/projects/{{ project_slug }}/audits">&larr; All audit runs</a></p>
+
+<p>
+  Status: <span class="badge badge-{{ run.status }}">{{ run.status }}</span><br>
+  Started: {{ run.started_at }}<br>
+  Finished: {{ run.finished_at or "N/A" }}
+  {% if run.error %}<br><span class="muted">Error: {{ run.error }}</span>{% endif %}
+</p>
+
+<h2>AI cost (estimated)</h2>
+<p>
+  Actual: <strong>${{ "%.4f"|format(cost_summary.actual_cost_usd) }}</strong>
+  <span class="muted">
+    ({{ cost_summary.batch_call_count }} call(s) via Batch API, {{ cost_summary.sync_call_count }} synchronous
+    {% if cost_summary.unpriced_call_count %}, {{ cost_summary.unpriced_call_count }} call(s) with no price configured, excluded{% endif %})
+  </span>
+</p>
+<p>
+  Potential cost if every call had used the Batch API: ${{ "%.4f"|format(cost_summary.potential_batch_cost_usd) }}<br>
+  Missed batch savings: <strong>${{ "%.4f"|format(cost_summary.missed_batch_savings_usd) }}</strong>
+  <span class="muted">(what synchronous calls cost above the batch rate: 0 when every priced call already used batch, or when this project's active provider has no batch price configured)</span>
+</p>
+
+<table class="demand-table">
+  <thead>
+    <tr>
+      <th>Severity</th><th>Category</th><th>Specialist</th><th>Location</th>
+      <th>Description</th><th>Recommendation</th><th>Confidence</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for finding in findings %}
+    <tr class="severity-{{ finding.severity }}">
+      <td><span class="badge badge-{{ finding.severity }}">{{ finding.severity }}</span></td>
+      <td>{{ finding.category }}</td>
+      <td>{{ finding.specialist_key }}</td>
+      <td>{{ finding.location }}</td>
+      <td>{{ finding.description }}</td>
+      <td>{{ finding.recommendation }}</td>
+      <td>
+        {% if finding.confidence is not none %}{{ "%.0f"|format(finding.confidence * 100) }}%
+        {% else %}<span class="muted">not reported</span>{% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="muted">No findings.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

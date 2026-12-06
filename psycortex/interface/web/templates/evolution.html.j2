@@ -1,0 +1,49 @@
+{% extends "base.html.j2" %}
+{% block title %}Sugestões de Evolução - DifSec{% endblock %}
+{% block content %}
+<h1>Evolution Suggestions <span class="muted">({{ project_slug }})</span></h1>
+<p class="muted">
+  Patterns detected automatically in Committee decision history, e.g. a specialist that has
+  approved without reservations in every round for a given change type. These are recommendations
+  only: nothing here ever edits committee_convocation.yaml or routing.yaml automatically. Applying
+  a suggestion is always a manual step for a human.
+</p>
+
+<form class="submit-form" method="post" action="/projects/{{ project_slug }}/evolution/analyze">
+  <button type="submit">Analyze now</button>
+</form>
+
+<table class="demand-table">
+  <thead>
+    <tr>
+      <th>Specialist</th><th>Change type</th><th>Pattern</th><th>Suggested action</th><th>Status</th><th>Detected</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for suggestion in suggestions %}
+    <tr class="status-{{ suggestion.status }}">
+      <td>{{ suggestion.specialist_key }}</td>
+      <td>{{ suggestion.change_type }}</td>
+      <td>{{ suggestion.pattern_description }}</td>
+      <td>{{ suggestion.suggested_action }}</td>
+      <td><span class="badge badge-{{ suggestion.status }}">{{ suggestion.status }}</span></td>
+      <td>{{ suggestion.created_at }}</td>
+      <td>
+        {% if suggestion.status == "proposed" %}
+        <form method="post" action="/projects/{{ project_slug }}/evolution/{{ suggestion.id }}/review" style="display:inline">
+          <input type="hidden" name="status" value="accepted">
+          <button type="submit">Accept</button>
+        </form>
+        <form method="post" action="/projects/{{ project_slug }}/evolution/{{ suggestion.id }}/review" style="display:inline">
+          <input type="hidden" name="status" value="dismissed">
+          <button type="submit">Dismiss</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="muted">No evolution suggestions yet. Patterns are detected automatically after each Committee round, or click "Analyze now" above.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

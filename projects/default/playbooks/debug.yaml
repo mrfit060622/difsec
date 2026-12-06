@@ -1,0 +1,17 @@
+id: debug
+name: Debug
+when_to_use: A bug, crash, or unexpected behavior needs to be root-caused and fixed.
+owning_specialists: ["debug-performance-engineer", "qa-engineer"]
+steps:
+  - Check whether this issue (or one closely related to it) has already been investigated before.
+  - Build a concrete, repeatable reproduction of the reported symptom before forming a hypothesis.
+  - Confirm the root cause with direct evidence (logs, stack trace, reproduction) before proposing
+    any fix — a plausible guess is not a diagnosis.
+  - Propose the smallest fix that addresses the confirmed root cause.
+  - Validate the fix against the original reproduction, not just by reading the changed code.
+  - Check whether the same bug pattern exists in any equivalent/sibling location.
+skills: ["debug/confirm-root-cause", "debug/reproduce-bug", "debug/read-stacktrace", "quality/validate-fix"]
+common_mistakes:
+  - Proposing a fix before the root cause is actually confirmed.
+  - Fixing the reported symptom in one place while an equivalent bug remains elsewhere.
+  - Treating "the code was changed" as equivalent to "the fix was validated."

@@ -1,0 +1,8 @@
+objective: Identify the actual transport/message format an integration uses before changing it.
+when_to_use: Any integration work, referenced from the integration playbook.
+technique:
+  - Confirm the real transport in use (REST/JSON, SOAP, queue, file, direct DB link) rather than
+    assuming the newest pattern was adopted everywhere.
+  - Check whether the format is symmetric (same on both sides) or translated somewhere in the chain.
+  - Identify the schema/contract the format follows, and where it's defined.
+completion_criterion: The actual transport and message format in use are confirmed, not assumed.

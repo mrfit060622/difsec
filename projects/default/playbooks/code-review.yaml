@@ -1,0 +1,17 @@
+id: code-review
+name: Code Review
+when_to_use: Reviewing a completed change before it's approved.
+owning_specialists: ["code-reviewer"]
+steps:
+  - Assess the functional, technical, database, and integration impact of the change.
+  - Run the project's own code-review checklist item by item, not just the obvious points.
+  - Cross-check the changed component against known dependents before approving.
+  - Explicitly state if a simpler alternative to what was implemented exists, even if the
+    change already works.
+  - Verify a bug fix was replicated across every equivalent location, not just the one reported.
+  - Never fix the issue directly during review — flag it and request the change from the implementer.
+skills: ["development/smallest-diff", "quality/identify-edge-case"]
+common_mistakes:
+  - Approving because the code "works" without checking for a simpler alternative.
+  - Missing that a fix needs to be replicated in an equivalent/sibling location.
+  - Silently ignoring a security or reliability finding because it's outside the PR's stated scope.

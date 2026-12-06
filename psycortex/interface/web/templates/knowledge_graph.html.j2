@@ -1,0 +1,10 @@
+{% extends "base.html.j2" %}
+{% block title %}Grafo de Conhecimento - DifSec{% endblock %}
+{% block content %}
+<h1>Knowledge Graph <span class="muted">({{ project_slug }})</span></h1>
+<p class="muted">Unified project memory (Graphiti). Every component, technical decision,
+structural fact and learning theme registered for this project, in one graph.</p>
+<pre class="mermaid">
+{{ graph_mermaid }}
+</pre>
+{% endblock %}

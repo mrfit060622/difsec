@@ -1,0 +1,23 @@
+# Filenames matching any of these (case-insensitive, fnmatch-style glob) are never read into a
+# sampled prompt/context — see infrastructure/context/file_sampler.py, which checks this list
+# before reading ANY file's content, regardless of the extension/filename allow-list it also
+# applies. Plain data, not Python, so a pattern can be added/adjusted per finding without a code
+# change. Directory-level exclusion (.vs/, secrets/) lives in scan_limits.py's EXCLUDED_DIRS
+# instead, since that also prunes traversal for the Context Engine and structural graph extractor,
+# not just content sampling.
+#
+# Added 2026-08-26, before the first external-client audit run, after a real internal audit
+# (legacy-app) sampled a plausible secret out of an appsettings*.json file straight into a
+# specialist prompt — file_sampler.py's extension allow-list includes ".json", and ".env"/
+# ".env.local"/".env.example" were explicitly whitelisted filenames, with nothing checking for
+# secret-bearing content before either was read verbatim.
+patterns:
+  - "appsettings*.json"
+  - ".env*"
+  - "*.pfx"
+  - "*.key"
+  - "*.pem"
+  - "web.config"
+  - "*secret*"
+  - "*password*"
+  - "*credential*"

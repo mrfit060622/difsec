@@ -1,0 +1,10 @@
+objective: Consult the existing learning history before choosing a new study topic.
+when_to_use: Every mentor stage run, referenced from the mentorship playbook.
+technique:
+  - Check whether the candidate theme (or something closely related) already appears in the
+    learning history.
+  - If it does, only proceed if there's a genuine reason to deepen it further (a higher level),
+    not simply repeat it.
+  - Prefer a theme that hasn't been covered yet when multiple candidates are equally justified by
+    the priority order.
+completion_criterion: The existing history was checked before finalizing the topic, and any repetition is a deliberate deepening, not an accident.

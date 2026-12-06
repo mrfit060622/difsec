@@ -1,0 +1,8 @@
+objective: Read a stack trace for what it actually shows, not what it's assumed to show.
+when_to_use: Any exception-driven investigation.
+technique:
+  - Identify the innermost frame that belongs to the project's own code, not a framework/library frame.
+  - Check whether the exception type/message was preserved or wrapped/discarded somewhere in the call chain.
+  - Cross-reference the line number against the actual current version of the file, not a cached
+    or stale copy.
+completion_criterion: The exact failing line and the original exception type/message are both identified.

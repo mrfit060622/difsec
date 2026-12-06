@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light dark;
+  --border: #d1d5db;
+  --muted: #6b7280;
+  --bg-soft: #f9fafb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand { font-weight: 700; text-decoration: none; color: inherit; font-size: 1.1rem; }
+.tagline { color: var(--muted); font-size: 0.85rem; }
+
+.page { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+
+.muted { color: var(--muted); }
+.error { color: #b91c1c; }
+
+table { border-collapse: collapse; width: 100%; margin: 0.75rem 0 1.5rem; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; font-size: 0.9rem; }
+th { background: var(--bg-soft); }
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.stage-timeline { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.stage { border: 1px solid var(--border); border-radius: 6px; padding: 0.25rem 0.75rem; }
+.stage summary { cursor: pointer; padding: 0.4rem 0; }
+.stage-body { padding: 0.5rem 0; }
+
+.log { background: var(--bg-soft); padding: 0.75rem; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; font-size: 0.8rem; }
+
+.execution-detail { margin-bottom: 0.5rem; }
+
+.submit-form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 480px; margin-bottom: 2rem; }
+.submit-form input, .submit-form textarea { padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; }
+.submit-form textarea { min-height: 5rem; }
+.submit-form button { padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: var(--bg-soft); }
+
+@media (prefers-color-scheme: dark) {
+  :root { --border: #374151; --muted: #9ca3af; --bg-soft: #1f2937; }
+  body { background: #111827; color: #e5e7eb; }
+}

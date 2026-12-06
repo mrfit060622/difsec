@@ -1,0 +1,15 @@
+id: performance
+name: Performance
+when_to_use: A performance issue (latency, throughput, CPU, memory, queue growth) is reported.
+owning_specialists: ["debug-performance-engineer", "database-engineer"]
+steps:
+  - Measure before acting — never optimize based on assumption.
+  - Identify the exact symptom (response time, CPU, memory, queue size, cycle duration).
+  - Determine whether the bottleneck is a database issue before changing application code.
+  - Propose the smallest-change fix (e.g. a data-hygiene fix) before a structural code change.
+  - Measure again after the fix to confirm the improvement.
+skills: ["performance/diagnose-cpu", "performance/diagnose-memory", "performance/diagnose-queue", "performance/diagnose-throughput"]
+common_mistakes:
+  - Optimizing code before confirming where the actual bottleneck is.
+  - Adding an index or cache without measuring whether it addresses the real bottleneck.
+  - Declaring a performance fix successful without a second measurement.

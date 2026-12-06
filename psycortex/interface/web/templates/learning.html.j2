@@ -1,0 +1,30 @@
+{% extends "base.html.j2" %}
+{% block title %}Histórico de Aprendizado - DifSec{% endblock %}
+{% block content %}
+<h1>Learning History <span class="muted">({{ project_slug }})</span></h1>
+
+<form class="submit-form" method="get">
+  <input type="text" name="q" placeholder="Search by theme..." value="{{ q }}">
+  <button type="submit">Filter</button>
+  <a href="/projects/{{ project_slug }}/learning">Clear</a>
+</form>
+
+<table class="demand-table">
+  <thead>
+    <tr><th>Date</th><th>Theme</th><th>Level</th><th>Source Demand</th><th>Selection Criterion</th></tr>
+  </thead>
+  <tbody>
+    {% for entry in entries %}
+    <tr>
+      <td>{{ entry.date }}</td>
+      <td>{{ entry.theme }}</td>
+      <td>{{ entry.level }}</td>
+      <td><a href="/projects/{{ project_slug }}/demands/{{ entry.source_demand_id }}">#{{ entry.source_demand_id }}</a></td>
+      <td>{{ entry.selection_criterion }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="muted">No learning entries yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,109 @@
+/* Theming for react-diff-view (structural styles come from react-diff-view/style/index.css,
+   imported alongside this file) plus highlight.js/lowlight token colors, both mapped onto this
+   app's --color- and --syntax- variables (index.css) so DiffView follows light/dark automatically,
+   the same as every other component. */
+
+.diff-view {
+  --diff-font-family: var(--font-mono);
+  --diff-background-color: var(--color-surface);
+  --diff-text-color: var(--color-text);
+  --diff-selection-background-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  --diff-selection-text-color: var(--color-text);
+
+  --diff-gutter-insert-background-color: color-mix(in srgb, var(--color-success) 18%, var(--color-surface));
+  --diff-gutter-insert-text-color: var(--color-success);
+  --diff-gutter-delete-background-color: color-mix(in srgb, var(--color-danger) 18%, var(--color-surface));
+  --diff-gutter-delete-text-color: var(--color-danger);
+  --diff-gutter-selected-background-color: color-mix(in srgb, var(--color-accent) 15%, var(--color-surface));
+  --diff-gutter-selected-text-color: var(--color-text);
+
+  --diff-code-insert-background-color: color-mix(in srgb, var(--color-success) 12%, var(--color-surface));
+  --diff-code-insert-text-color: var(--color-text);
+  --diff-code-delete-background-color: color-mix(in srgb, var(--color-danger) 12%, var(--color-surface));
+  --diff-code-delete-text-color: var(--color-text);
+  --diff-code-insert-edit-background-color: color-mix(in srgb, var(--color-success) 32%, var(--color-surface));
+  --diff-code-insert-edit-text-color: var(--color-text);
+  --diff-code-delete-edit-background-color: color-mix(in srgb, var(--color-danger) 32%, var(--color-surface));
+  --diff-code-delete-edit-text-color: var(--color-text);
+  --diff-code-selected-background-color: color-mix(in srgb, var(--color-accent) 15%, var(--color-surface));
+  --diff-code-selected-text-color: var(--color-text);
+  --diff-omit-gutter-line-color: var(--color-text-faint);
+
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.diff-view .diff-gutter {
+  user-select: none;
+}
+
+.diff-view .diff-decoration {
+  background: var(--color-bg);
+  padding-block: 0.375rem;
+}
+
+.diff-hunk-divider {
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  color: var(--color-text-faint);
+  letter-spacing: 0.02em;
+}
+
+/* highlight.js/lowlight token classes (default 'hljs-' prefix): kept intentionally distinct
+   from --color-success/--color-danger (the diff add/remove backgrounds) so a string literal
+   inside a removed line still reads as a string, not just "red text on red". */
+.diff-view .hljs-keyword,
+.diff-view .hljs-literal,
+.diff-view .hljs-selector-tag {
+  color: var(--syntax-keyword);
+}
+
+.diff-view .hljs-string,
+.diff-view .hljs-doctag,
+.diff-view .hljs-regexp {
+  color: var(--syntax-string);
+}
+
+.diff-view .hljs-number {
+  color: var(--syntax-number);
+}
+
+.diff-view .hljs-comment,
+.diff-view .hljs-quote {
+  color: var(--syntax-comment);
+  font-style: italic;
+}
+
+.diff-view .hljs-title,
+.diff-view .hljs-title.function_,
+.diff-view .hljs-section {
+  color: var(--syntax-function);
+}
+
+.diff-view .hljs-type,
+.diff-view .hljs-class .hljs-title {
+  color: var(--syntax-type);
+}
+
+.diff-view .hljs-variable,
+.diff-view .hljs-template-variable,
+.diff-view .hljs-params {
+  color: var(--syntax-variable);
+}
+
+.diff-view .hljs-tag,
+.diff-view .hljs-name {
+  color: var(--syntax-tag);
+}
+
+.diff-view .hljs-attr,
+.diff-view .hljs-attribute,
+.diff-view .hljs-symbol {
+  color: var(--syntax-attribute);
+}
+
+.diff-view .hljs-built_in,
+.diff-view .hljs-meta {
+  color: var(--syntax-builtin);
+}

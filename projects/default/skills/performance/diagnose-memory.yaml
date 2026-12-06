@@ -1,0 +1,8 @@
+objective: Diagnose excessive memory consumption before proposing a fix.
+when_to_use: A memory-related performance symptom, referenced from the performance playbook.
+technique:
+  - Confirm whether memory grows unbounded over time (a leak) or is simply high but stable
+    (an allocation-size issue) — the fix differs completely between the two.
+  - Identify what's actually being retained (large objects, unbounded caches, unclosed resources).
+  - Confirm the fix by measuring memory under the same load after the change.
+completion_criterion: The retained object/structure causing the excess memory use is identified with a measurement, before and after the fix.

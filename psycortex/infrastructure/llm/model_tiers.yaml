@@ -1,0 +1,39 @@
+# AI cost-orchestration Etapa C (ADR-0019): concrete model per (provider, tier). Plain data, not
+# Python — edit directly when a provider ships a new cheaper/stronger model, no code change or
+# redeploy needed. Deliberately has NO "standard" entries: a specialist with model_tier="standard"
+# (the default) gets no override at all — it uses the provider's own configured default_model
+# (ANTHROPIC_MODEL/OPENAI_MODEL in .env), so there's exactly one place that number lives, never
+# duplicated here. A (provider, tier) pair missing from this file degrades the same way: no
+# override, provider's default_model applies — see application/specialist_runner.py
+# (_resolve_model_override: model_tier == "standard" short-circuits to None before this file is
+# ever consulted, regardless of what's written below).
+#
+# VERIFIED 2026-08-22 against the same official pricing pages as model_pricing.yaml's header (also
+# the source for "standard"'s verified mapping, recorded below for reference only — see the note
+# above on why it's not an active entry):
+#   - anthropic standard = claude-sonnet-5 (matches ANTHROPIC_MODEL's current .env default — no
+#     mismatch).
+#   - openai standard = gpt-5.6-terra — this does NOT match the current OPENAI_MODEL default
+#     ("gpt-4o", from config.py/.env.example) — .env.example was not updated by this pass (out of
+#     this task's scope), so AI_PROVIDER=openai specialists at "standard" tier still call gpt-4o
+#     today, not gpt-5.6-terra, until OPENAI_MODEL is updated separately.
+#
+# Anthropic Opus identifier check (per ADR-0019's follow-up note): container.py has no hardcoded
+# Opus reference anywhere — the string actually sent to the API for "premium" tier is exactly
+# whatever this file says. It already said "claude-opus-5" before this update and still does; no
+# mismatch to reconcile. claude-opus-4-8 prices identically (see model_pricing.yaml) but is not
+# referenced by any tier here.
+tiers:
+  - provider: anthropic
+    tier: economy
+    model: claude-haiku-4-5
+  - provider: anthropic
+    tier: premium
+    model: claude-opus-5
+
+  - provider: openai
+    tier: economy
+    model: gpt-5.6-luna
+  - provider: openai
+    tier: premium
+    model: gpt-5.6-sol

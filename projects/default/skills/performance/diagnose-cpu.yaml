@@ -1,0 +1,7 @@
+objective: Diagnose high CPU consumption before proposing a fix.
+when_to_use: A CPU-bound performance symptom, referenced from the performance playbook.
+technique:
+  - Identify which specific process/component is consuming CPU, not just "the system is slow."
+  - Check for busy-wait polling loops or unbounded/tight retry loops as a common, easy-to-miss cause.
+  - Confirm the fix by measuring CPU again under the same conditions after the change.
+completion_criterion: The specific CPU-consuming code path is identified with a measurement, before and after the fix.

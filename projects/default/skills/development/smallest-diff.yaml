@@ -1,0 +1,9 @@
+objective: Produce the smallest diff that fully resolves the demand.
+when_to_use: Any code change, referenced from the development and code-review playbooks.
+technique:
+  - Identify the exact point in the code where the change needs to happen before editing anything.
+  - Modify only the section actually required — leave the rest of the file untouched.
+  - Preserve existing style, indentation, comments, and naming even if you'd write it differently.
+  - Review the diff before finishing: does every changed line trace back to the request?
+  - If the diff includes an unrelated formatting or reorganization change, revert that part.
+completion_criterion: The diff represents exactly the requested change — nothing more, nothing less.

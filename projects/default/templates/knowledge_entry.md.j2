@@ -1,0 +1,47 @@
+---
+titulo: "{{ title }}"
+tipo: knowledge_entry
+autor: DifSec
+versao: "1.0"
+---
+
+# {{ title }}
+
+**Data:** {{ date }}
+**Status:** {{ status }}
+
+## Contexto
+
+{{ context }}
+
+{% if symptoms %}
+## Sintomas
+
+{{ symptoms }}
+{% endif %}
+
+{% if root_cause %}
+## Causa Raiz
+
+{{ root_cause }}
+{% endif %}
+
+{% if fix_or_alternatives %}
+## Correção Aplicada / Alternativas Avaliadas
+
+{{ fix_or_alternatives }}
+{% endif %}
+
+{% if lessons_learned %}
+## Lições Aprendidas
+
+{{ lessons_learned }}
+{% endif %}
+
+## Documentos que Precisam ser Atualizados
+
+{% for doc in docs_to_update %}
+- {{ doc }}
+{% else %}
+(nenhum)
+{% endfor %}

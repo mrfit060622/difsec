@@ -1,0 +1,72 @@
+# Generalized Technical Committee convocation table (broadens the source system's Technical
+# Review Board beyond code-only changes). change_types are matched by keyword against the
+# demand text; the union of every matched change type's `specialists` becomes the committee
+# roster for that round, minus this demand's implementers (self-review exclusion) and minus
+# any specialist not marked is_committee_eligible — except for a change_type marked
+# `ignore_self_review: true` (see git_diff_review below), where the self-review exclusion never
+# applies to that change_type's own roster: a git-diff review has no real "implementer" the way
+# a normal demand does (the code was already written outside this pipeline), so routing
+# accidentally matching Igris/Tank/Bellion's own keywords against the diff's raw content must
+# never cost them their guaranteed Committee seat. See
+# application.committee_service.convene_roster.
+change_types:
+  code_change:
+    keywords: ["implement", "add", "fix", "bug", "endpoint", "function", "refactor", "code"]
+    specialists: ["code-reviewer", "security-engineer", "chief-architect"]
+  # First concrete "code review" workflow (application/code_review_service.py): a real
+  # branch-vs-branch git diff. Matched against the demand's *description* (the fixed opening
+  # sentence _build_demand_text always writes), not its title — the title is deliberately just
+  # "Revisão de código: <head> → <base>" for display (no distinguishing marker), so the keyword
+  # here has to be specific enough on its own to never accidentally match a free-text demand.
+  git_diff_review:
+    keywords: ["revisão de código via git diff"]
+    specialists: ["code-reviewer", "security-engineer", "chief-architect"]
+    ignore_self_review: true
+  # The "sem repositório configurado" counterpart to git_diff_review above
+  # (application/code_review_service.py:submit_pasted_diff_review): before/after code pasted by
+  # the analyst, turned into a diff locally (no git checkout involved) — still fundamentally a
+  # code review, so it gets the same guaranteed roster and self-review exclusion.
+  manual_diff_review:
+    keywords: ["revisão de código via diff colado manualmente"]
+    specialists: ["code-reviewer", "security-engineer", "chief-architect"]
+    ignore_self_review: true
+  documentation_change:
+    keywords: ["document", "docs", "readme", "documentation"]
+    specialists: ["documentation-architect", "qa-engineer"]
+  architectural_change:
+    keywords: ["architecture", "redesign", "migrate", "migration", "restructure"]
+    specialists: ["chief-architect", "database-engineer", "documentation-architect"]
+  process_change:
+    keywords: ["playbook", "process", "workflow", "policy"]
+    specialists: ["chief-architect", "documentation-architect"]
+  no_code_investigation:
+    keywords: ["investigate", "why", "root cause", "incident", "regression"]
+    specialists: ["debug-performance-engineer", "qa-engineer", "chief-architect"]
+  compliance_impact:
+    keywords: ["compliance", "regulatory", "regulation", "pld", "aml", "kyc", "adapp", "sanction", "sanctions", "watchlist", "detection rule", "suspicious activity", "regra de deteccao", "lavagem de dinheiro"]
+    specialists: ["compliance-engineer"]
+  # Real incident (demanda #25, 2026-10-07): a git-diff review touching a .sql script and a
+  # deploy-sensitive script directory got its final committee from git_diff_review's fixed roster
+  # alone (code-reviewer, security-engineer, chief-architect) — database-engineer and
+  # devops-engineer both ran correctly as round-1 implementers (their own trigger_keywords below
+  # already match this exact demand), one of them caught a real bug, but neither was ever a
+  # candidate for the committee round that produces the consolidated verdict. These two entries
+  # make the committee content-aware for exactly the two things routinely missed this way — a
+  # SQL/schema change or a deploy/install-script change — without widening every git-diff review's
+  # fixed roster regardless of content. Keywords mirror database-engineer.md/devops-engineer.md's
+  # own trigger_keywords verbatim (already proven to match real demand text) rather than a new,
+  # separately-maintained list. Relies on committee_service.convene_roster's self-review exemption
+  # now applying to the *whole* roster whenever any matched change type (git_diff_review/
+  # manual_diff_review) carries `ignore_self_review` — without that widening, a diff-review
+  # demand would route these two in via content match and then immediately filter them back out
+  # for having "implemented" the very diff they're being asked to review.
+  database_change:
+    keywords: ["database", "schema", "migration", "query", "index", "sql", "table", "banco de dados", "esquema", "migracao", "consulta", "indice", "tabela", "select", "insert into", "delete from", "nolock", "stored procedure"]
+    specialists: ["database-engineer"]
+  deploy_infra_change:
+    keywords: ["deploy", "pipeline", "ci", "cd", "release", "rollback", "infrastructure", "implantacao", "producao", "infraestrutura"]
+    specialists: ["devops-engineer"]
+
+# Módulo 09 (Auditor, ADR-0011): fixed roster for a proactive, repository-wide audit run — no
+# demand text exists to keyword-match against, so this is a plain list, not another change_type.
+audit_roster: ["security-engineer", "code-reviewer", "database-engineer", "chief-architect"]

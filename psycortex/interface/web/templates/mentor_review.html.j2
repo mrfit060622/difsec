@@ -1,0 +1,54 @@
+{% extends "base.html.j2" %}
+{% block title %}Modo Mentor - {{ demand.title }} - DifSec{% endblock %}
+{% block content %}
+<p><a href="/projects/{{ project_slug }}/demands/{{ demand.id }}">&larr; Back to demand</a></p>
+
+<h1>Modo Mentor <span class="muted">({{ demand.title }})</span></h1>
+<p class="muted">
+  This delivery already closed as <span class="badge badge-{{ demand.status }}">{{ demand.status }}</span>.
+  The quiz below never changes that. It only checks understanding of what was actually decided.
+</p>
+
+<h2>What was done and why</h2>
+<div class="log">{{ review.explanation_markdown }}</div>
+
+{% if review.answers is none %}
+<h2>Quick check</h2>
+<form method="post" action="/projects/{{ project_slug }}/demands/{{ demand.id }}/mentor-review">
+  {% for question in review.quiz %}
+  <fieldset style="margin-bottom: 1rem; border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem;">
+    <legend>{{ loop.index }}. {{ question.question }}</legend>
+    {% for option in question.options %}
+    <label style="display: block; margin: 0.25rem 0;">
+      <input type="radio" name="q{{ loop.index0 }}" value="{{ loop.index0 }}" required>
+      {{ option }}
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+  <button type="submit">Submit answers</button>
+</form>
+{% else %}
+<h2>Result</h2>
+{% if review.needs_observation %}
+<p class="error">At least one answer was incorrect. This delivery has been flagged as a "needs observation" point (visible at the project's Mentor Reviews panel). This does not reopen or block the demand.</p>
+{% else %}
+<p>All answers correct. No further action needed.</p>
+{% endif %}
+<table class="detail-table">
+  <thead><tr><th>#</th><th>Question</th><th>Your answer</th><th>Correct answer</th><th>Result</th></tr></thead>
+  <tbody>
+    {% for question in review.quiz %}
+    {% set given = review.answers[loop.index0] if loop.index0 < review.answers|length else -1 %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ question.question }}</td>
+      <td>{{ question.options[given] if given >= 0 and given < question.options|length else "(no answer)" }}</td>
+      <td>{{ question.options[question.correct_index] }}</td>
+      <td><span class="badge">{{ "correct" if given == question.correct_index else "incorrect" }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

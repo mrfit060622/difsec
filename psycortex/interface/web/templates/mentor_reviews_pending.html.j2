@@ -1,0 +1,26 @@
+{% extends "base.html.j2" %}
+{% block title %}Revisões do Mentor - DifSec{% endblock %}
+{% block content %}
+<p><a href="/?project_slug={{ project_slug }}">&larr; All demands</a></p>
+<h1>Mentor Reviews: needs observation <span class="muted">({{ project_slug }})</span></h1>
+<p class="muted">
+  Modo Mentor's quiz never blocks or reopens a demand. A wrong answer only ever lands the
+  delivery here as a "needs observation" point for a human to look at later.
+</p>
+
+<table class="demand-table">
+  <thead><tr><th>Demand</th><th>Status</th><th>Answered</th><th></th></tr></thead>
+  <tbody>
+    {% for review, demand in rows %}
+    <tr>
+      <td>{{ demand.title if demand else "(demanda não encontrada)" }}</td>
+      <td>{% if demand %}<span class="badge badge-{{ demand.status }}">{{ demand.status }}</span>{% endif %}</td>
+      <td>{{ review.answered_at }}</td>
+      <td>{% if demand %}<a href="/projects/{{ project_slug }}/demands/{{ demand.id }}/mentor-review">View</a>{% endif %}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">Nothing needs observation right now.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

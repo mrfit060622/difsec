@@ -1,0 +1,9 @@
+objective: Design a bounded retry/error-handling strategy as part of an integration, not an afterthought.
+when_to_use: Any new or changed integration with an external system.
+technique:
+  - Classify each failure mode as retryable (transient) or non-retryable (permanent) before
+    designing the handling for it.
+  - Bound every retry loop — a fixed maximum count or a time budget, never unbounded.
+  - Define what happens after retries are exhausted (dead-letter, alert, manual reprocessing).
+  - Make the retry/backoff behavior observable (logged or measurable), not silent.
+completion_criterion: Every failure mode has a stated, bounded handling strategy, including what happens after retries are exhausted.

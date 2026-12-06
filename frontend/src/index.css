@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-border: #e2e5ea;
+  --color-text: #14161a;
+  --color-text-muted: #5c6270;
+  --color-text-faint: #8a90a0;
+  --color-accent: #4f46e5;
+  --color-accent-contrast: #ffffff;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #2563eb;
+
+  /* Syntax highlighting (DiffView, see lib/diff/): token colors, independent of --color-success/
+     --color-danger (diff add/remove backgrounds) so a string inside a removed line still reads
+     as a string, not just "red". */
+  --syntax-keyword: #7c3aed;
+  --syntax-string: #0f766e;
+  --syntax-number: #c2410c;
+  --syntax-comment: var(--color-text-faint);
+  --syntax-function: #1d4ed8;
+  --syntax-type: #0e7490;
+  --syntax-variable: #be185d;
+  --syntax-tag: #b91c1c;
+  --syntax-attribute: #b45309;
+  --syntax-builtin: #4338ca;
+}
+
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  @media (prefers-color-scheme: dark) {
+    --color-bg: #0d0f13;
+    --color-surface: #15171d;
+    --color-surface-raised: #1b1e26;
+    --color-border: #262a34;
+    --color-text: #e8e9ed;
+    --color-text-muted: #9aa0b0;
+    --color-text-faint: #6b7080;
+    --color-accent: #818cf8;
+    --color-accent-contrast: #0d0f13;
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-danger: #f87171;
+    --color-info: #60a5fa;
+
+    --syntax-keyword: #a78bfa;
+    --syntax-string: #5eead4;
+    --syntax-number: #fb923c;
+    --syntax-comment: var(--color-text-faint);
+    --syntax-function: #60a5fa;
+    --syntax-type: #22d3ee;
+    --syntax-variable: #f472b6;
+    --syntax-tag: #f87171;
+    --syntax-attribute: #fbbf24;
+    --syntax-builtin: #818cf8;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #0d0f13;
+  --color-surface: #15171d;
+  --color-surface-raised: #1b1e26;
+  --color-border: #262a34;
+  --color-text: #e8e9ed;
+  --color-text-muted: #9aa0b0;
+  --color-text-faint: #6b7080;
+  --color-accent: #818cf8;
+  --color-accent-contrast: #0d0f13;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #60a5fa;
+
+  --syntax-keyword: #a78bfa;
+  --syntax-string: #5eead4;
+  --syntax-number: #fb923c;
+  --syntax-comment: var(--color-text-faint);
+  --syntax-function: #60a5fa;
+  --syntax-type: #22d3ee;
+  --syntax-variable: #f472b6;
+  --syntax-tag: #f87171;
+  --syntax-attribute: #fbbf24;
+  --syntax-builtin: #818cf8;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 8px;
+}
+
+@keyframes brain-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes synapse-blink {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* "Em execução" indicator (StageTimeline): alternates between a strong and a weak glow around
+   the stage's dot, so an actively-running stage reads as visibly alive at a glance, not just a
+   static colored circle indistinguishable from "queued next". */
+@keyframes stage-pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-info) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-info) 0%, transparent);
+  }
+}
+
+.stage-pulse {
+  animation: stage-pulse-glow 1.6s ease-in-out infinite;
+}

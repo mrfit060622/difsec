@@ -1,0 +1,20 @@
+id: technical-committee
+name: Technical Committee
+when_to_use: Every demand, automatically, after specialist execution — never optional.
+owning_specialists: []
+steps:
+  - Determine the change type(s) for this demand from the project's committee convocation config.
+  - Convene the union of specialists tied to those change types, excluding anyone who acted as
+    implementer on this same demand (self-review is never allowed).
+  - Each committee member gives one verdict strictly within their own area of competency —
+    explicitly say so if something falls outside it, rather than guessing.
+  - Consolidate all verdicts deterministically: the worst verdict present wins.
+  - If the consolidated verdict requires changes, route back to the implementer for a full new
+    round — never a partial reuse of a prior round's verdicts.
+  - Cap the number of rounds; if still not approved at the cap, mark the demand for human review
+    rather than looping indefinitely.
+skills: []
+common_mistakes:
+  - Letting the implementer sit on their own committee.
+  - Reusing a prior round's verdict instead of running a full new round after a rejection.
+  - Looping forever instead of escalating to a human once the round cap is reached.

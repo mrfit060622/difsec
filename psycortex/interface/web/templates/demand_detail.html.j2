@@ -1,0 +1,130 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ demand.title }} - DifSec{% endblock %}
+{% block content %}
+<p><a href="/legacy">&larr; All demands</a></p>
+
+<h1>{{ demand.title }}</h1>
+<p class="muted">{{ demand.description }}</p>
+<p>
+  <span class="badge badge-{{ demand.status }}">{{ demand.status }}</span>
+  {% if pipeline_run %}<span class="muted">execution time: {{ execution_time }}</span>{% endif %}
+</p>
+{% if mentor_review %}
+<p><a href="/projects/{{ project_slug }}/demands/{{ demand.id }}/mentor-review">Modo Mentor: view explanation + quiz</a></p>
+{% endif %}
+
+<h2>Pipeline</h2>
+<div class="stage-timeline">
+  {% for stage in stages %}
+  <details class="stage stage-{{ stage.status }}" open>
+    <summary>
+      <strong>{{ stage.stage_type }}</strong>
+      {% if stage.round_number and stage.round_number > 1 %}<span class="muted">(round {{ stage.round_number }})</span>{% endif %}
+      <span class="badge badge-{{ stage.status }}">{{ stage.status }}</span>
+    </summary>
+    <div class="stage-body">
+      <p class="muted">started: {{ stage.started_at }}, finished: {{ stage.finished_at }}</p>
+      {% if stage.error %}<p class="error">Error: {{ stage.error }}</p>{% endif %}
+      <pre class="log">output: {{ stage.output_json }}</pre>
+    </div>
+  </details>
+  {% endfor %}
+</div>
+
+<h2>Specialists Used</h2>
+<table class="detail-table">
+  <thead><tr><th>Specialist</th><th>Role</th><th>Status</th><th>Model</th></tr></thead>
+  <tbody>
+    {% for execution in specialist_executions %}
+    <tr>
+      <td>{{ execution.specialist_key_snapshot }}</td>
+      <td>{{ execution.specialist_role_snapshot }}</td>
+      <td><span class="badge badge-{{ execution.status }}">{{ execution.status }}</span></td>
+      <td>{{ execution.model_used }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% for execution in specialist_executions %}
+<details class="execution-detail">
+  <summary>{{ execution.specialist_key_snapshot }}: raw output</summary>
+  <pre class="log">{{ execution.raw_output }}</pre>
+</details>
+{% endfor %}
+
+<h2>Committee Decisions</h2>
+{% for decision in committee_decisions %}
+<div class="committee-decision">
+  <h3>Round {{ decision.round_number }}: <span class="badge badge-{{ decision.consolidated_verdict }}">{{ decision.consolidated_verdict }}</span></h3>
+  <p>{{ decision.summary }}</p>
+  <table class="detail-table">
+    <thead><tr><th>Specialist</th><th>Status</th><th>Findings</th><th>Risks</th></tr></thead>
+    <tbody>
+      {% for verdict in decision.individual_verdicts %}
+      <tr>
+        <td>{{ verdict.specialist_key }}</td>
+        <td><span class="badge badge-{{ verdict.status }}">{{ verdict.status }}</span></td>
+        <td>{{ verdict.findings }}</td>
+        <td>{{ verdict.risks }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="muted">No committee decisions yet.</p>
+{% endfor %}
+
+<h2>Documents Produced</h2>
+<ul>
+  {% for document in documents %}
+  <li>
+    <strong>{{ document.doc_type }}</strong>: {{ document.title }}
+    {% for format, path in document.rendered_formats.items() %}
+      [<a href="/projects/{{ project_slug }}/documents/{{ document.id }}/download?format={{ format }}">{{ format }}</a>]
+    {% endfor %}
+  </li>
+  {% else %}
+  <li class="muted">No documents produced yet.</li>
+  {% endfor %}
+</ul>
+
+<h2>Researched Components</h2>
+<table class="detail-table">
+  <thead><tr><th>Name</th><th>Kind</th><th>Reason</th><th>Adopted Solution</th></tr></thead>
+  <tbody>
+    {% for component in researched_components %}
+    <tr><td>{{ component.name }}</td><td>{{ component.kind }}</td><td>{{ component.reason }}</td><td>{{ component.adopted_solution }}</td></tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">None recorded.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Technical Decisions</h2>
+<table class="detail-table">
+  <thead><tr><th>Title</th><th>Decision</th><th>ADR?</th></tr></thead>
+  <tbody>
+    {% for td in technical_decisions %}
+    <tr><td>{{ td.title }}</td><td>{{ td.decision }}</td><td>{{ "yes" if td.is_adr else "no" }}</td></tr>
+    {% else %}
+    <tr><td colspan="3" class="muted">None recorded.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Learning Generated</h2>
+{% set this_demand_learning = learning_history | selectattr("source_demand_id", "equalto", demand.id) | list %}
+{% for entry in this_demand_learning %}
+<p><strong>{{ entry.theme }}</strong> (level {{ entry.level }}, {{ entry.selection_criterion }})</p>
+{% else %}
+<p class="muted">No study generated yet.</p>
+{% endfor %}
+
+<h2>Knowledge Graph</h2>
+<p class="muted">Unified project memory (Graphiti). It covers both the target project's own
+structure/decisions and the team's learning history in a single graph.</p>
+<pre class="mermaid">
+{{ graph_mermaid }}
+</pre>
+{% endblock %}

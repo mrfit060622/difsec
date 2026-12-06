@@ -1,0 +1,17 @@
+id: deploy
+name: Deploy
+when_to_use: A change needs to be released or a deployment/infrastructure action needs to be taken.
+owning_specialists: ["devops-engineer", "database-engineer"]
+steps:
+  - Identify the module's real CI/CD pipeline before proposing a change to it.
+  - For any manual database script, confirm it's idempotent and map every consumer of the
+    affected schema object.
+  - Explain the impact of the action before requesting confirmation, especially for anything
+    destructive or hard to reverse.
+  - Define a rollback plan before executing the deploy, not after something goes wrong.
+  - Validate the change against the target environment after deployment.
+skills: ["devops/apply-database-script", "devops/validate-pipeline"]
+common_mistakes:
+  - Deploying without a stated rollback plan.
+  - Assuming a deploy succeeded without validating it against the target environment.
+  - Running a manual database script that isn't safely re-runnable.

@@ -1,0 +1,8 @@
+objective: Write a new knowledge entry using the project's own investigation-log structure.
+when_to_use: After completing an investigation worth preserving, referenced from the documentation playbook.
+technique:
+  - State the context of the demand that triggered the investigation.
+  - State the root cause with its evidence, if this was a bug investigation.
+  - State what was actually decided or fixed, and any alternatives that were considered.
+  - Mark the entry's status accurately (investigating / root cause confirmed / fix applied / fix validated).
+completion_criterion: The entry's status accurately reflects how far the investigation actually got.

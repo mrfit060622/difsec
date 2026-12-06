@@ -1,0 +1,7 @@
+objective: Confirm whether an existing document already covers a topic before creating a new one.
+when_to_use: Before writing any new document, referenced from the documentation playbook.
+technique:
+  - Search existing documentation for the same or a closely related topic.
+  - Check whether a related-but-not-identical document should be updated instead of creating a parallel one.
+  - If genuinely nothing exists, confirm the right location/category for the new document before writing it.
+completion_criterion: Confirmed no existing document already covers the same topic before creating a new one.

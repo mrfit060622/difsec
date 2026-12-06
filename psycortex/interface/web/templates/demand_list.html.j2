@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+{% block title %}Demandas - DifSec{% endblock %}
+{% block content %}
+<h1>Demands <span class="muted">({{ project_slug }})</span></h1>
+<p>
+  <a href="/projects/{{ project_slug }}/decisions">View decision trail</a> ·
+  <a href="/projects/{{ project_slug }}/audits">View audit runs</a> ·
+  <a href="/projects/{{ project_slug }}/metrics">View metrics</a> ·
+  <a href="/projects/{{ project_slug }}/knowledge-graph">View knowledge graph</a> ·
+  <a href="/projects/{{ project_slug }}/learning">View learning history</a> ·
+  <a href="/projects/{{ project_slug }}/evolution">View evolution suggestions</a> ·
+  <a href="/projects/{{ project_slug }}/mentor-reviews">View mentor reviews</a>
+</p>
+
+<form class="submit-form" method="post" action="/demands">
+  <input type="hidden" name="project_slug" value="{{ project_slug }}">
+  <input type="text" name="title" placeholder="Title" required>
+  <textarea name="description" placeholder="Describe the demand..." required></textarea>
+  <button type="submit">Submit demand</button>
+</form>
+
+<table class="demand-table">
+  <thead>
+    <tr>
+      <th>ID</th><th>Title</th><th>Status</th><th>Created</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for demand in demands %}
+    <tr class="status-{{ demand.status }}">
+      <td>{{ demand.id }}</td>
+      <td><a href="/projects/{{ project_slug }}/demands/{{ demand.id }}">{{ demand.title }}</a></td>
+      <td><span class="badge badge-{{ demand.status }}">{{ demand.status }}</span></td>
+      <td>{{ demand.created_at }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">No demands submitted yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

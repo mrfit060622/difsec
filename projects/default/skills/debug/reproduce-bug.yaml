@@ -1,0 +1,8 @@
+objective: Build a concrete, repeatable reproduction of a reported bug.
+when_to_use: At the start of any debug investigation.
+technique:
+  - Restate the reported symptom precisely, including the exact conditions under which it occurs.
+  - Attempt to trigger it with the smallest possible set of inputs/steps.
+  - Confirm the reproduction is reliable (not intermittent) before treating it as the basis for
+    diagnosis — if it's intermittent, say so and investigate what varies between occurrences.
+completion_criterion: A specific, repeatable set of steps reliably triggers the reported symptom.

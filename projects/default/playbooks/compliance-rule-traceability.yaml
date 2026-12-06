@@ -1,0 +1,31 @@
+id: compliance-rule-traceability
+name: Compliance Rule Traceability
+when_to_use: Any change that touches a detection rule, threshold, scoring logic, watchlist match,
+  or other regulatory control — including changes not explicitly framed as compliance work (e.g.
+  a performance or refactor demand that happens to touch this surface).
+owning_specialists: ["compliance-engineer"]
+steps:
+  - Identify whether the change touches detection-rule surface area (thresholds, scoring,
+    watchlist matching, transaction-pattern logic) even if the demand doesn't name it as such.
+  - State the rule's behavior before and after the change in plain terms — which cases newly get
+    flagged, which newly don't — not just a description of the code diff.
+  - Require an explicit rationale tying the change to a specific regulatory requirement or a
+    documented risk decision; never accept "tests pass" alone as justification for a rule change.
+  - Verify a rollback path exists that doesn't require a full code deploy to reverse the rule
+    change.
+  - Cross-check that the new behavior still satisfies the rule's original regulatory
+    justification — a change can satisfy the demand's stated goal while drifting from why the
+    rule existed in the first place.
+  - Record the rule change and its rationale as a TechnicalDecision, not only as prose inside the
+    committee verdict — it must be independently retrievable later, without re-reading the full
+    pipeline trace.
+skills: ["quality/identify-edge-case", "development/smallest-diff"]
+common_mistakes:
+  - Treating a rule-threshold tweak as routine cleanup because the code change itself is small.
+  - Approving a change based on the demand's stated intent without checking what the rule
+    actually does differently at its boundary cases.
+  - Not registering the rationale as a TechnicalDecision, leaving the "why" only inside an LLM
+    execution's raw output where it's not independently auditable later.
+  - Assuming a non-functional change (e.g. a query rewrite for performance) can't alter detection
+    behavior — rounding, comparison operators, and join semantics can silently shift a rule's
+    trigger boundary.

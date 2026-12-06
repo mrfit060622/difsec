@@ -1,0 +1,9 @@
+objective: Choose the right data-access approach for a given change, consistently with the project's existing conventions.
+when_to_use: Any change that reads or writes persistent data.
+technique:
+  - Check what pattern the surrounding/similar code already uses before introducing a new one.
+  - Prefer the project's established ORM/repository pattern for standard CRUD-shaped access.
+  - Use a lower-level query approach only when the established pattern demonstrably can't express
+    the needed operation efficiently.
+  - Never build raw dynamic SQL from unparametrized string concatenation.
+completion_criterion: The chosen approach matches an existing, established pattern in the project — or the deviation is explicitly justified.

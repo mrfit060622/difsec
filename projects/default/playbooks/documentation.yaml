@@ -1,0 +1,17 @@
+id: documentation
+name: Documentation
+when_to_use: A document needs to be created, updated, or published (internal or external audience).
+owning_specialists: ["documentation-architect"]
+steps:
+  - Identify the domain and consult the specialist who actually owns that domain — never invent
+    technical content.
+  - Locate an existing document covering the same topic before creating a new one.
+  - Update the existing document rather than duplicating it, unless a new one is genuinely needed.
+  - Write for the stated audience — assume system knowledge for internal docs, assume none for
+    external/partner-facing docs.
+  - Validate the generated document is consistent with existing documentation before publishing.
+skills: ["documentation/locate-existing-document", "documentation/register-knowledge"]
+common_mistakes:
+  - Inventing a technical claim instead of attributing it to the specialist who owns that domain.
+  - Creating a new document when an existing one should have been updated instead.
+  - Writing an external-facing document that assumes internal system knowledge.

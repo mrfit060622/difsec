@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{ metadata.idioma or config.idioma }}" data-tema="{{ config.tema }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ metadata.titulo }}</title>
+<link rel="stylesheet" href="assets/css/corporate.css">
+{% block extra_head %}{% endblock %}
+</head>
+<body class="doc-tipo-{{ metadata.tipo }}">
+
+{% set show_cover = metadata.capa if metadata.capa is not none else config.exportadores.pdf.capa %}
+{% block cover %}
+{% if show_cover %}
+<section class="cover">
+  {% if logo_href %}<img class="cover-logo" src="{{ logo_href }}" alt="{{ config.empresa.nome }}">{% endif %}
+  <h1>{{ metadata.titulo }}</h1>
+  <p class="cover-meta">{{ metadata.autor or config.autor }} (v{{ metadata.versao or config.versao }})</p>
+  <p class="cover-empresa">{{ config.empresa.nome }}</p>
+</section>
+{% endif %}
+{% endblock %}
+
+<header class="doc-header">
+  <span class="doc-header-empresa">{{ config.empresa.nome }}</span>
+  <span class="doc-header-titulo">{{ metadata.titulo }}</span>
+</header>
+
+{% block toc %}
+{% if toc %}
+<nav class="doc-toc">
+  <h2>Contents</h2>
+  <ul>
+    {% for level, text, anchor in toc %}
+    <li class="toc-level-{{ level }}"><a href="#{{ anchor }}">{{ text }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}
+
+<main class="doc-content">
+{% block content %}
+{{ body_html | safe }}
+{% endblock %}
+</main>
+
+<footer class="doc-footer">
+  <p>{{ config.rodape }}</p>
+</footer>
+
+</body>
+</html>

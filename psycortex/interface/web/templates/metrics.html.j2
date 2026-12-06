@@ -1,0 +1,94 @@
+{% extends "base.html.j2" %}
+{% block title %}Métricas - DifSec{% endblock %}
+{% block content %}
+<h1>Metrics <span class="muted">({{ project_slug }})</span></h1>
+
+<h2>Demands by status</h2>
+<table class="demand-table">
+  <thead><tr><th>Status</th><th>Count</th></tr></thead>
+  <tbody>
+    {% for status, count in metrics.demand_counts_by_status.items() %}
+    <tr><td><span class="badge badge-{{ status }}">{{ status }}</span></td><td>{{ count }}</td></tr>
+    {% else %}
+    <tr><td colspan="2" class="muted">No demands submitted yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Pipeline execution time</h2>
+<p>
+  Average total pipeline duration:
+  {% if metrics.average_pipeline_seconds is not none %}{{ "%.1f"|format(metrics.average_pipeline_seconds) }}s
+  {% else %}<span class="muted">no completed pipeline runs yet</span>{% endif %}
+</p>
+<table class="demand-table">
+  <thead><tr><th>Stage</th><th>Average duration</th></tr></thead>
+  <tbody>
+    {% for stage_type, seconds in metrics.average_stage_seconds.items() %}
+    <tr><td>{{ stage_type }}</td><td>{{ "%.1f"|format(seconds) }}s</td></tr>
+    {% else %}
+    <tr><td colspan="2" class="muted">No finished stages yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Committee: first-round approval rate</h2>
+<p>
+  {% if metrics.committee_first_round_approval_rate is not none %}
+  {{ "%.0f"|format(metrics.committee_first_round_approval_rate * 100) }}%
+  <span class="muted">({{ metrics.committee_first_round_total }} first-round decision(s))</span>
+  {% else %}
+  <span class="muted">No first-round Committee decisions yet.</span>
+  {% endif %}
+</p>
+
+<h2>AI cost (estimated)</h2>
+<p>
+  Total: <strong>${{ "%.4f"|format(metrics.total_cost_usd) }}</strong>
+  <span class="muted">
+    ({{ metrics.priced_call_count }} call(s) priced
+    {% if metrics.unpriced_call_count %}, {{ metrics.unpriced_call_count }} call(s) with no price configured for their model, excluded from the total{% endif %})
+  </span>
+</p>
+<p>
+  Cache hit rate:
+  {% if metrics.cache_hit_rate is not none %}{{ "%.0f"|format(metrics.cache_hit_rate * 100) }}%
+  {% else %}<span class="muted">no priced calls yet</span>{% endif %}
+</p>
+
+<h3>Cost by specialist</h3>
+<table class="demand-table">
+  <thead><tr><th>Specialist</th><th>Cost (USD)</th></tr></thead>
+  <tbody>
+    {% for specialist_key, cost in metrics.cost_by_specialist_usd.items()|sort(attribute="1", reverse=True) %}
+    <tr><td>{{ specialist_key }}</td><td>${{ "%.4f"|format(cost) }}</td></tr>
+    {% else %}
+    <tr><td colspan="2" class="muted">No priced specialist calls yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Cost by month</h3>
+<table class="demand-table">
+  <thead><tr><th>Month</th><th>Cost (USD)</th></tr></thead>
+  <tbody>
+    {% for month, cost in metrics.cost_by_month_usd.items()|sort %}
+    <tr><td>{{ month }}</td><td>${{ "%.4f"|format(cost) }}</td></tr>
+    {% else %}
+    <tr><td colspan="2" class="muted">No priced calls yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Cost by demand</h3>
+<table class="demand-table">
+  <thead><tr><th>Demand</th><th>Cost (USD)</th></tr></thead>
+  <tbody>
+    {% for demand_label, cost in metrics.cost_by_demand_usd.items()|sort(attribute="1", reverse=True) %}
+    <tr><td>{{ demand_label }}</td><td>${{ "%.4f"|format(cost) }}</td></tr>
+    {% else %}
+    <tr><td colspan="2" class="muted">No priced calls yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

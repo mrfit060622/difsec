@@ -1,0 +1,9 @@
+objective: Diagnose a throughput bottleneck before proposing a fix.
+when_to_use: A throughput performance symptom, referenced from the performance playbook.
+technique:
+  - Identify the actual bottleneck stage in the pipeline (I/O, CPU, a downstream dependency, a
+    database lock) rather than optimizing the first thing that looks slow.
+  - Check whether the bottleneck is structural (a single-threaded stage) or incidental (a
+    misconfigured limit).
+  - Confirm the fix by measuring throughput under the same load after the change.
+completion_criterion: The specific bottleneck stage is identified with a measurement, before and after the fix.

@@ -1,0 +1,43 @@
+---
+titulo: "{{ title }}"
+tipo: external_doc
+autor: DifSec
+versao: "1.0"
+---
+
+# {{ title }}
+
+**Público-alvo:** {{ audience }}
+**Documento interno correspondente:** {{ internal_reference or "n/d" }}
+
+## 1. Objetivo
+
+{{ objective }}
+
+## 2. Contexto
+
+{{ context }}
+
+## 3. Pré-requisitos
+
+{{ prerequisites }}
+
+## 4. Passo a Passo / Referência
+
+{{ reference }}
+
+## 5. Exemplos de Erros
+
+{{ error_examples }}
+
+## 6. Perguntas Frequentes
+
+{{ faq }}
+
+## 7. Referências
+
+{% for ref in references %}
+- {{ ref }}
+{% else %}
+(nenhuma)
+{% endfor %}

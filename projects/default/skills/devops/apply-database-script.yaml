@@ -1,0 +1,8 @@
+objective: Safely apply a manual database script when no migration tooling exists.
+when_to_use: Any manual schema or data change, referenced from the deploy playbook.
+technique:
+  - Confirm the script is idempotent — safe to run more than once without side effects.
+  - Map every known consumer of the affected table/object before running the script.
+  - Run against a non-production environment first if one is available.
+  - Have a rollback statement or backup ready before running against production.
+completion_criterion: The script is confirmed idempotent and every known consumer of the affected object has been checked.

@@ -1,0 +1,15 @@
+id: integration
+name: Integration
+when_to_use: A new integration with an external system is being built, or an existing one is changing.
+owning_specialists: ["integration-engineer"]
+steps:
+  - Map the full chain (origin -> service -> transport -> destination) before any change.
+  - Identify the actual message format and transport in use.
+  - Check whether an equivalent pattern already exists before designing a new one.
+  - Define error handling and retry strategy as part of the design, bounded, never an afterthought.
+  - Confirm the downstream handler's response case is actually active before relying on it.
+skills: ["integration/design-retry", "integration/identify-message-format", "integration/map-integration-chain"]
+common_mistakes:
+  - Designing retry/error-handling after the fact instead of as part of the initial design.
+  - Assuming a downstream response branch is active without confirming it.
+  - Introducing a new integration pattern when an equivalent one already exists.

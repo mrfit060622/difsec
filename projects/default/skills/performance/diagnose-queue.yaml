@@ -1,0 +1,8 @@
+objective: Diagnose a growing or stuck processing queue before proposing a fix.
+when_to_use: A queue/backlog performance symptom, referenced from the performance playbook.
+technique:
+  - Confirm whether the queue is growing (consumer too slow / producer too fast) or stuck
+    (consumer stopped entirely) — the fix differs completely between the two.
+  - Check whether failed items are being retried unboundedly, which can itself cause queue growth.
+  - Confirm the fix by measuring queue size/throughput under the same load after the change.
+completion_criterion: Whether the queue is growing or stuck is confirmed, with a measurement before and after the fix.

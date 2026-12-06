@@ -1,0 +1,40 @@
+---
+titulo: "ADR: {{ title }}"
+tipo: adr
+autor: DifSec
+versao: "1.0"
+---
+
+# ADR: {{ title }}
+
+**Escopo:** {{ scope }}
+**Status:** {{ status }}
+**Data:** {{ date }}
+
+## Contexto
+
+{{ context }}
+
+## Decisão
+
+{{ decision }}
+
+## Alternativas Consideradas
+
+{% for alt in alternatives_considered %}
+- {{ alt }}
+{% else %}
+(nenhuma registrada)
+{% endfor %}
+
+## Consequências
+
+{{ consequences }}
+
+## Documentos Relacionados
+
+{% for doc in related_docs %}
+- {{ doc }}
+{% else %}
+(nenhum)
+{% endfor %}

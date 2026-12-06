@@ -1,0 +1,9 @@
+objective: Identify the non-obvious edge case a happy-path implementation or review would miss.
+when_to_use: Implementing new behavior, or reviewing a change, referenced from development and code-review playbooks.
+technique:
+  - Consider empty/null/zero inputs explicitly, not just typical values.
+  - Consider concurrent or out-of-order execution if the change touches shared state.
+  - Consider what happens when an external dependency (API, queue, database) is slow or unavailable.
+  - Check whether an edge case already caused a real incident in this project before (that's the
+    highest-priority one to re-check).
+completion_criterion: At least one non-obvious edge case was explicitly considered and its handling stated.

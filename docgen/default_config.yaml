@@ -1,0 +1,27 @@
+# Generic default docgen configuration. A project overrides this by shipping its own
+# projects/<slug>/docgen.yaml with the same shape — see docgen/config.py:DocumentationConfig.
+empresa:
+  nome: "Your Organization"
+  logo: null
+autor: "DifSec"
+versao: "1.0"
+idioma: "pt-BR"
+tema: "light"
+rodape: "Gerado por DifSec"
+tipo_documento_padrao: "internal"
+identidade_visual:
+  cor_primaria: "#0B5FFF"
+  cor_secundaria: "#111827"
+  cor_texto: "#1F2933"
+  fonte_titulo: "Segoe UI"
+  fonte_corpo: "Segoe UI"
+mermaid:
+  motor: "mermaid-cli"
+  binario: "mmdc"
+exportadores:
+  pdf:
+    motor: "weasyprint"
+    capa: true
+    numeracao_pagina: true
+  html:
+    responsivo: true
