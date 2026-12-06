@@ -23,7 +23,7 @@ arquivo — como uma auditoria externa, mas em minutos e por uma fração do cus
 
 | Data | O quê | Resultado real |
 |---|---|---|
-| 2026-08-22 | Auditoria real contra repositório de cliente (legacy-app, ASP.NET Core) | **16 achados reais**, custo **$0,238**, via Batch API |
+| 2026-08-22 | Auditoria real contra um sistema legado privado (ASP.NET Core) | **16 achados reais**, custo **$0,238**, via Batch API |
 | 2026-08-23 | Neo4j/Graphiti contra infraestrutura real (Aura, não fake) | 5 bugs reais encontrados e corrigidos; suíte **155 passed, 0 failed** rodada 2x seguidas |
 | 2026-08-22 | Cache de prompt validado contra API real da Anthropic | 1ª chamada gravou `cache_write_tokens=2764`; 2ª leu `cache_read_tokens=2764` — economia de custo real, não simulada |
 | 2026-08-22 | Triagem seletiva do Comitê validada contra API real | Roster discricionário de 3 reduzido pra 1 pelo próprio modelo, com justificativa correta; piso obrigatório manteve `security-engineer` |
@@ -94,7 +94,7 @@ da aplicação procurando esse padrão de vazamento de novo.
 Antes de qualquer arquivo virar contexto para um specialist ou para o Auditor, passa por um filtro
 configurável (`sensitive_file_patterns.yaml`) que bloqueia `.env*`, `appsettings*.json`,
 certificados, e qualquer nome contendo `secret`/`password`/`credential`. Motivado por um incidente
-real (segredo de cliente quase vazado num prompt).
+real (segredo real quase vazado num prompt).
 
 ### 11. Relatórios gerados automaticamente
 Toda demanda e toda auditoria produz um documento Markdown+HTML sem intervenção manual — parecer

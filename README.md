@@ -6,7 +6,7 @@ O **PsyCortex** é uma plataforma de engenharia cognitiva. Ela recebe uma demand
 
 O **DifSec** é a camada de revisão de PR construída sobre ela. Ele combina **regras determinísticas** (parsers reais de SQL, C# e VB.NET) com **julgamento de LLM**, para revisar mudanças em sistemas legados .NET + SQL Server com custo controlado e decisões auditáveis.
 
-> Projeto desenvolvido por mim como tech lead. Esta é uma versão pública e sanitizada: nomes de empresa, repositórios, pessoas e o vertical de cliente foram removidos ou trocados por nomes genéricos.
+> Projeto pessoal, desenvolvido e mantido por mim. Os exemplos de repositório, usuário e dados nos testes e na documentação são fictícios.
 
 ## O problema
 
@@ -110,4 +110,4 @@ Testes: `pytest tests/unit tests/difsec` e `cd frontend && npm test`. Os testes 
 
 **Stack:** FastAPI, SQLAlchemy/Alembic, SQL Server, React + TypeScript, .NET (Roslyn/ScriptDom), Graphiti/Neo4j. Hexagonal architecture, 35 ADRs, pytest + Vitest.
 
-> Built by me as tech lead. This is a sanitized public version: company, repository and people names were removed or replaced with generic ones.
+> Personal project, designed and built by me. Repository, user and data examples in tests and docs are fictitious.
