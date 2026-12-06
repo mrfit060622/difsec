@@ -1,6 +1,6 @@
 """PLANO-DIFSEC E6 — consolidation, messages, suppression and the human decision on Azure DevOps.
 
-As the tech lead defined it on 2026-10-24: the decision on a PR is always a human's, in PsyCortex.
+As decided on 2026-10-24: the decision on a PR is always a human's, in PsyCortex.
 The rules and the AI only inform it; DifSec carries the human decision out on Azure DevOps (the
 existing flow: PR comment, evidence on the work items, PR completion), never on its own.
 
@@ -377,8 +377,8 @@ def test_a_reviewers_approval_on_the_pr_approves_the_suppression(tmp_path, env, 
     assert publication.refresh_suppression_votes(demand_id) == 0  # waiting for author is not an approval
     assert _outcome(demand_id)["recomendacao_tecnica"] == "REPROVADA"
 
-    # Any reviewer approving counts — the tech lead too, even as the PR's author.
-    env.azure.pr["reviewers"] = [{"name": "Tech lead", "unique_name": "dev9@x", "vote": 10}]
+    # Any reviewer approving counts — an admin too, even as the PR's author.
+    env.azure.pr["reviewers"] = [{"name": "Reviewer", "unique_name": "dev9@x", "vote": 10}]
     assert publication.refresh_suppression_votes(demand_id) == 1
     result = _outcome(demand_id)
     [finding] = [f for f in result["achados"] if f["regra_id"] == "CONV-T"]

@@ -1,6 +1,6 @@
 """PLANO-DIFSEC E6 — a review's findings, consolidated for the human reviewer.
 
-The decision on a PR is always a human's, in PsyCortex (tech lead, 2026-10-24). This module only:
+The decision on a PR is always a human's, in PsyCortex (decision, 2026-10-24). This module only:
 - records the AI's considerations in difsec.Achado (origem 'ia', task 1), next to the rules';
 - reads a review's own findings (its ExecucaoId only — the legacy sweep's debt rows, ExecucaoId
   NULL, never enter) with the suppressions that cover them;

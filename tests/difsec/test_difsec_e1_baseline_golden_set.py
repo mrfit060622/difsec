@@ -118,7 +118,7 @@ def test_a_decided_review_is_recorded_with_tokens_duration_model_and_decision(sq
         from psycortex.infrastructure.db.difsec_repository import SqlDifSecRepository
         [record] = SqlDifSecRepository(s).list_review_executions()
     assert record.execucao_id == execucao_id
-    # E6 (tech lead, 2026-10-24): Decisao is the rules' technical recommendation; the committee's
+    # E6 (decision, 2026-10-24): Decisao is the rules' technical recommendation; the committee's
     # "necessita_ajustes" no longer turns into REPROVADA — the AI never rejects, a human decides.
     assert record.decisao == "APROVADA"
     assert record.decisao_humana is None

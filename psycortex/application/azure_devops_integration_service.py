@@ -10,7 +10,7 @@ Called only from application/demand_service.py's two non-fatal hooks
 demand's own already-decided outcome, and one sub-step failing (e.g. a deleted work item) must
 never prevent the others from still running.
 
-PLANO-DIFSEC E6 (tech lead, 2026-10-24) — the decision is human, its execution automatic:
+PLANO-DIFSEC E6 (decision, 2026-10-24) — the decision is human, its execution automatic:
 - only a valid human decision recorded in PsyCortex is ever carried out here: the demand is in
   the decided status and the committee round carries who decided. Neither the AI's verdict nor the
   rules' findings authorize anything;
@@ -24,7 +24,7 @@ PLANO-DIFSEC E6 (tech lead, 2026-10-24) — the decision is human, its execution
   that received commits after the analysis is a divergence — nothing is done on it and the reason
   is recorded, so the two platforms never silently disagree;
 - the human approval is carried out as a vote 10 ("approved") of the PAT's identity on the PR —
-  never a completion or a merge (tech lead, 2026-10-24): merging stays with the team on Azure
+  never a completion or a merge (decision, 2026-10-24): merging stays with the team on Azure
   DevOps, under the branch's own policies. AzureDevOpsRestClient.complete_pull_request is no
   longer called from anywhere.
 """

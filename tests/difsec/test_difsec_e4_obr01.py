@@ -1,6 +1,6 @@
 """PLANO-DIFSEC E4: OBR-01, "Procedure com transação exige TRY/CATCH e ROLLBACK".
 
-Covers the acceptance criteria and the limits of static analysis the tech lead asked for:
+Covers the acceptance criteria and the limits of static analysis the plan asks for:
 several transactions, nested TRY/CATCH, conditional ROLLBACK, dynamic SQL and false positives —
 each test checking both the classification (situation) and the effect (severity from the
 catalog: bloqueante / divida / aviso). Plus the suppression attempt and the legacy sweep

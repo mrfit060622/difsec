@@ -1,12 +1,12 @@
 """add difsec.FilaRevisaoPr, difsec.CicloPollingPr and the polling configuration (PLANO-DIFSEC E6)
 
-E6 closing (tech lead, 2026-10-24): DifSec finds the team's PRs on Azure DevOps by polling, no
+E6 closing (decision, 2026-10-24): DifSec finds the team's PRs on Azure DevOps by polling, no
 webhooks. Purely additive, safe while the older code is still deployed (it never reads any of it):
 - FilaRevisaoPr: one row per team PR and source commit, the review queue;
 - CicloPollingPr: one row per polling cycle, the log of the runs;
 - ConfiguracaoReview keys, inserted only when missing (never overwriting a value already set):
   EquipeRevisaoPr (the only place the team list lives), PollingPrsAtivo ('false': nothing is
-  polled until the tech lead turns it on), IntervaloPollingMinutos (15), ConcorrenciaRevisoesPr
+  polled until an admin turns it on), IntervaloPollingMinutos (15), ConcorrenciaRevisoesPr
   (2), MinutosEstabilidadeCommit (10) and PollingTravaAte (the cycle lock, empty = free).
 
 Revision ID: c8d9e0f1a2b3

@@ -1,6 +1,6 @@
 """PLANO-DIFSEC E6 — what the rules and the AI found in a PR, consolidated for the human reviewer.
 
-Defined by the tech lead on 2026-10-24: the decision on a PR is always a human's, taken in
+Decided on 2026-10-24: the decision on a PR is always a human's, taken in
 PsyCortex. Nothing here approves or rejects anything. `recommend` applies the plan's E6 pseudocode
 only to tell the reviewer what the findings point to — "the rules would reject this" — and that is
 what difsec.ExecucaoReview.Decisao records from E6 on; the human's own decision goes next to it

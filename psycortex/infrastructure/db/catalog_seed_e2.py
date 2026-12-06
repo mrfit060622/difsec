@@ -13,7 +13,7 @@ import json
 
 SEED_AUTHOR = "seed-E2"
 
-# UsuariosAdminCatalogo: the two tech leads, as they type their name when acting (auth per user
+# UsuariosAdminCatalogo: the catalog admins, as they type their name when acting (auth per user
 # is deferred to the end of the plan — decided 2026-10-22).
 CATALOG_ADMINS = ["dev5", "dev9"]
 

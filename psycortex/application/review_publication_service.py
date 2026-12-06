@@ -1,7 +1,7 @@
 """PLANO-DIFSEC E6, tasks 3, 4 and 6 — the analysis on the PR: its status, one comment per finding
 and the summary at the top.
 
-As defined by the tech lead on 2026-10-24, all of this is the *technical analysis*, never the
+As decided on 2026-10-24, all of this is the *technical analysis*, never the
 decision, which is a human's in PsyCortex:
 - the `difsec/review` status says whether the analysis ran: `pending` while it runs, `succeeded`
   once it finished (whatever it found — the description says the human decision is still

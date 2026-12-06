@@ -1,6 +1,6 @@
 """add the human decision to difsec.ExecucaoReview, difsec.AcaoAzure and the E6 switches (PLANO-DIFSEC E6)
 
-E6, as defined by the tech lead on 2026-10-24: the decision on a PR is always a human's, taken in
+E6, as decided on 2026-10-24: the decision on a PR is always a human's, taken in
 PsyCortex; the rules and the AI only inform it, and DifSec carries the human decision out on Azure
 DevOps. Purely additive, safe while the older code is still deployed (it never reads any of this):
 - ExecucaoReview.DecisaoHumana / DecididoPor / DecididoEm: three nullable columns;
@@ -28,7 +28,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 SCHEMA = 'difsec'
 
-# Both off: nothing is posted to a real PR until the tech lead turns them on.
+# Both off: nothing is posted to a real PR until an admin turns them on.
 SWITCHES = {'PublicarNoAzure': 'false', 'ExecutarDecisaoNoAzure': 'false'}
 
 

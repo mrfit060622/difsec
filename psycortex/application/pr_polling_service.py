@@ -1,6 +1,6 @@
 """PLANO-DIFSEC E6 — finding the team's PRs on Azure DevOps by polling, and reviewing them.
 
-Defined by the tech lead on 2026-10-24: no webhooks. Every IntervaloPollingMinutos (15) one cycle:
+Decided on 2026-10-24: no webhooks. Every IntervaloPollingMinutos (15) one cycle:
 1. lists the active PRs of every repository configured in a DifSec project (Project.github_repo);
 2. keeps the ones created by a member of the team — ConfiguracaoReview.EquipeRevisaoPr, the only
    place that list lives, matched against the creator's `uniqueName` (in this organization the

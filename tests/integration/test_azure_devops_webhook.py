@@ -290,7 +290,7 @@ def test_approving_a_pr_demand_posts_evidence_attaches_to_work_items_and_votes_a
     assert len(fake_client.pr_comments) == 1
     assert "aprovada" in fake_client.pr_comments[0][4].lower()
 
-    # PLANO-DIFSEC E6 (tech lead, 2026-10-24): the approval is the PAT identity's vote 10; DifSec
+    # PLANO-DIFSEC E6 (decision, 2026-10-24): the approval is the PAT identity's vote 10; DifSec
     # never completes or merges the PR.
     assert fake_client.votes == [("acme-org", "AcmeProject", "repo-guid-123", 111, "pat-user-id", 10)]
     assert fake_client.completed == []

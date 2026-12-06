@@ -17,9 +17,9 @@ things the Anexo B script doesn't have:
   backfill can tell which history it already covered.
 - GoldenSetResultado (whole table) — per-case result of a `difsec golden run`. Anexo B only keeps
   the aggregate recall/precision, which can't show that two runs produced the *same* result
-  (E1 acceptance criterion), only the same averages. Approved by the tech lead on 2026-10-22.
+  (E1 acceptance criterion), only the same averages. Approved on 2026-10-22.
 
-E6 (decided by the tech lead on 2026-10-24: the decision on a PR is always a human's) adds:
+E6 (decided on 2026-10-24: the decision on a PR is always a human's) adds:
 - ExecucaoReview.DecisaoHumana/DecididoPor/DecididoEm — the human's decision in PsyCortex, next to
   Decisao, which from E6 on is the technical recommendation the rules and the AI give the
   reviewer (application/review_outcome_service.py), never an approval or a rejection by itself.
