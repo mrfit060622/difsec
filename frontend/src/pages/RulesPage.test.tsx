@@ -97,7 +97,7 @@ describe("RulesPage", () => {
     renderPage()
     await screen.findByText("Procedure com transação exige TRY/CATCH e ROLLBACK")
 
-    await user.type(screen.getByPlaceholderText("Ex.: dev9"), "PMatos")
+    await user.type(screen.getByPlaceholderText("Ex.: dev9"), "Dev9")
     expect(await screen.findByText(/Você está no perfil Administrador do catálogo/)).toBeInTheDocument()
 
     const severitySelects = screen.getAllByDisplayValue("bloqueante")
@@ -109,7 +109,7 @@ describe("RulesPage", () => {
     await waitFor(() => expect(mockedPut).toHaveBeenCalledTimes(1))
     const [path, body] = mockedPut.mock.calls[0]
     expect(path).toBe("/catalog/rules/OBR-01")
-    expect(body.alterado_por).toBe("PMatos")
+    expect(body.alterado_por).toBe("Dev9")
     expect(body.motivo).toBe("rebaixar alterado")
     expect(body.regra.severidade).toEqual({ elemento_novo: "bloqueante", elemento_alterado: "aviso" })
     expect(body.regra.parametros).toEqual({ recomendacoes_aviso: ["THROW no CATCH"] })
